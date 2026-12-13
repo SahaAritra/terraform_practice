@@ -2,6 +2,8 @@
 
 This project uses Terraform to create a basic Azure infrastructure environment with a Linux virtual machine.
 
+![Azure Terraform architecture](docs/azure-terraform-architecture.svg)
+
 ## Resources Created
 
 - Azure Resource Group
