@@ -46,6 +46,8 @@ resource "azurerm_network_security_group" "example" {
   name                = "acceptanceTestSecurityGroup1"
   location            = var.location
   resource_group_name = azurerm_resource_group.example.name
+  depends_on =[azurerm_virtual_network.example,
+    azurerm_subnet.example]
 }
 
 resource "azurerm_network_security_rule" "example" {
