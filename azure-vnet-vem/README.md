@@ -48,16 +48,10 @@ Generate an SSH key pair if you do not already have one:
 ssh-keygen -t rsa -b 4096 -f myapp_key
 ```
 
-The Terraform configuration currently reads the public key from:
+The Terraform configuration reads the public key from this project folder:
 
 ```text
-D:/DevOps/AZURE-TF/myapp_key.pub
-```
-
-If you clone this project to another location, update that path in `main.tf`, or change it to a portable path such as:
-
-```hcl
-public_key = file("${path.module}/myapp_key.pub")
+myapp_key.pub
 ```
 
 The private key and public key are excluded by `.gitignore` and should never be committed.
@@ -74,6 +68,8 @@ environment = "dev"
 The `environment` variable is currently declared but not used by the resources.
 
 ## Deployment
+
+Pushing this Terraform configuration to GitHub does not change Azure resources. Only running Terraform commands such as `terraform apply` can make infrastructure changes.
 
 Initialize Terraform:
 

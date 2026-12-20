@@ -1,6 +1,0 @@
-.terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars
-myapp_key
-myapp_key.pub

@@ -11,7 +11,7 @@ terraform {
 provider "azurerm" {
   # Configuration options
   features {
-    
+
   }
 }
 
@@ -94,7 +94,7 @@ resource "azurerm_linux_virtual_machine" "example" {
 
   admin_ssh_key {
     username   = "adminuser"
-    public_key = file("D:/DevOps/AZURE-TF/myapp_key.pub")
+    public_key = file("${path.module}/myapp_key.pub")
   }
 
   os_disk {
