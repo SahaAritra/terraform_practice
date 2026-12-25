@@ -24,6 +24,11 @@ resource "azurerm_resource_group" "example" {
   location = "East Asia"
 }
 
+resource "azurerm_resource_group" "example1" {
+  name     = "rg-state1"
+  location = "East Asia"
+}
+
 resource "azurerm_storage_account" "example" {
   name                     = "tfstatestorage2404"
   resource_group_name      = azurerm_resource_group.example.name
