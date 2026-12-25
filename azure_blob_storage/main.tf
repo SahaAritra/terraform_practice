@@ -3,7 +3,7 @@ terraform {
     resource_group_name = "rg-state"
     storage_account_name = "tfstatestorage2404"
     container_name = "tfstatecontainer"
-    key = "terraform.tfstate"
+    key = "Aritra_Saha_data.txt"
   }
   required_providers {
     azurerm = {
@@ -38,9 +38,9 @@ resource "azurerm_storage_container" "example" {
   container_access_type = "private"
 }
 
-resource "azurerm_storage_blob" "example" {
-  name                 = "Aritra_Saha_data.txt"
-  storage_container_id = azurerm_storage_container.example.id
-  type                 = "Block"
-  source               = "D:\\DevOps\\Aritra_Saha_data.txt"
-}
+# resource "azurerm_storage_blob" "example" {
+#   name                 = "Aritra_Saha_data.txt"
+#   storage_container_id = azurerm_storage_container.example.id
+#   type                 = "Block"
+#   source               = "D:\\DevOps\\Aritra_Saha_data.txt"
+# }
