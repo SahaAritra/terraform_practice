@@ -1,4 +1,10 @@
 terraform {
+  backend "azurerm" {
+    resource_group_name = "rg-state"
+    storage_account_name = "tfstatestorage2404"
+    container_name = "tfstatecontainer"
+    key = "terraform.tfstate"
+  }
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
