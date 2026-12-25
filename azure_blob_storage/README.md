@@ -12,6 +12,27 @@ The configuration declares:
 
 The `azurerm_storage_blob` resource is currently commented out, so Terraform does not upload a blob.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    TF["Terraform configuration"]
+
+    subgraph Azure["Azure — East Asia"]
+        RG["Resource group: rg-state"]
+        RG1["Resource group: rg-state1"]
+        SA["Storage account: tfstatestorage2404<br/>Standard / LRS"]
+        Container["Private container: tfstatecontainer"]
+        State["Terraform state<br/>Aritra_Saha_data.txt"]
+
+        RG --> SA --> Container --> State
+    end
+
+    TF -->|"Provisions resources"| RG
+    TF -->|"Provisions resource group"| RG1
+    TF -.->|"azurerm backend"| Container
+```
+
 ## Prerequisites
 
 - [Terraform](https://developer.hashicorp.com/terraform/install)
