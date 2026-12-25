@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-labelledby="title description">
+  <title id="title">Overall Azure Terraform project architecture</title>
+  <desc id="description">Two independent Terraform projects. One deploys an Azure Linux VM with virtual networking. The other creates Azure Blob Storage and uses it for remote Terraform state. No VM-to-Blob application connection is configured. Dashed lines animate Terraform provisioning and state flows.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55708f"/>
+    </marker>
+    <marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="teal-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
+      .title { font-size: 27px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #52657d; }
+      .project-title { font-size: 19px; font-weight: 700; }
+      .node-title { font-size: 15px; font-weight: 700; }
+      .node-detail { font-size: 12px; fill: #52657d; }
+      .small { font-size: 12px; fill: #52657d; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .node { fill: #f8fafc; stroke: #9fb0c4; stroke-width: 1.3; }
+      .blue-node { fill: #eff6ff; stroke: #93c5fd; }
+      .teal-node { fill: #f0fdfa; stroke: #5eead4; }
+      .orange-node { fill: #fff7ed; stroke: #fdba74; }
+      .static-link { fill: none; stroke: #71839a; stroke-width: 2; marker-end: url(#arrow); }
+      .flow { fill: none; stroke: #2563eb; stroke-width: 2.5; stroke-dasharray: 8 8; marker-end: url(#blue-arrow); animation: flow 1.2s linear infinite; }
+      .state-flow { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-dasharray: 8 8; marker-end: url(#teal-arrow); animation: flow 1.2s linear infinite; }
+      .ssh-link { fill: none; stroke: #c2410c; stroke-width: 2; stroke-dasharray: 4 4; marker-end: url(#arrow); }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .state-flow { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="880" fill="#f1f5f9"/>
+  <text x="600" y="38" text-anchor="middle" class="title">Azure Terraform Practice - Overall Architecture</text>
+  <text x="600" y="64" text-anchor="middle" class="subtitle">Two independently deployed Terraform configurations</text>
+
+  <rect x="40" y="82" width="1120" height="58" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="600" y="106" text-anchor="middle" class="node-title" fill="#9a3412">No VM-to-Blob connection is configured</text>
+  <text x="600" y="126" text-anchor="middle" class="small">No VM identity, storage role assignment, or application data flow is defined between these projects.</text>
+
+  <rect x="32" y="160" width="556" height="690" rx="16" class="card"/>
+  <text x="310" y="194" text-anchor="middle" class="project-title">VM deployment - azure-vnet-vm</text>
+
+  <rect x="75" y="220" width="470" height="58" rx="10" class="node blue-node"/>
+  <text x="310" y="245" text-anchor="middle" class="node-title">Terraform configuration</text>
+  <text x="310" y="264" text-anchor="middle" class="node-detail">AzureRM provider | local Terraform state</text>
+
+  <path d="M310 278 L310 310" class="flow"/>
+  <rect x="75" y="310" width="470" height="52" rx="10" class="node"/>
+  <text x="310" y="342" text-anchor="middle" class="node-title">Resource group: example-resources</text>
+
+  <path d="M310 362 L190 395" class="static-link"/>
+  <path d="M310 362 L435 395" class="static-link"/>
+  <rect x="65" y="395" width="250" height="62" rx="10" class="node blue-node"/>
+  <text x="190" y="421" text-anchor="middle" class="node-title">Virtual network</text>
+  <text x="190" y="441" text-anchor="middle" class="node-detail">example-network | 10.0.0.0/16</text>
+  <rect x="335" y="395" width="220" height="62" rx="10" class="node orange-node"/>
+  <text x="445" y="421" text-anchor="middle" class="node-title">Network security group</text>
+  <text x="445" y="441" text-anchor="middle" class="node-detail">Inbound TCP/22 from any source (*)</text>
+
+  <path d="M190 457 L190 485" class="static-link"/>
+  <rect x="65" y="485" width="250" height="62" rx="10" class="node blue-node"/>
+  <text x="190" y="511" text-anchor="middle" class="node-title">Subnet: internal</text>
+  <text x="190" y="531" text-anchor="middle" class="node-detail">10.0.2.0/24</text>
+  <rect x="335" y="485" width="220" height="62" rx="10" class="node"/>
+  <text x="445" y="511" text-anchor="middle" class="node-title">Static public IP</text>
+  <text x="445" y="531" text-anchor="middle" class="node-detail">myapp-pip</text>
+
+  <path d="M190 547 L190 575" class="static-link"/>
+  <path d="M335 426 C320 426 320 588 315 588" class="static-link"/>
+  <path d="M335 516 C325 516 325 608 315 608" class="static-link"/>
+  <path d="M445 575 L445 547" class="ssh-link"/>
+  <text x="457" y="566" class="small" fill="#9a3412">SSH/22</text>
+  <rect x="335" y="575" width="220" height="50" rx="10" class="node orange-node"/>
+  <text x="445" y="605" text-anchor="middle" class="node-title">Internet (allowed source)</text>
+
+  <rect x="65" y="575" width="250" height="62" rx="10" class="node blue-node"/>
+  <text x="190" y="601" text-anchor="middle" class="node-title">Network interface</text>
+  <text x="190" y="621" text-anchor="middle" class="node-detail">example-nic | in internal subnet</text>
+
+  <path d="M190 637 L190 672" class="static-link"/>
+  <rect x="65" y="672" width="490" height="66" rx="10" class="node blue-node"/>
+  <text x="310" y="700" text-anchor="middle" class="node-title">Ubuntu 22.04 Linux VM: myapp-vm</text>
+  <text x="310" y="721" text-anchor="middle" class="node-detail">adminuser | Standard_D4_v5 | public IP attached to NIC</text>
+  <text x="310" y="790" text-anchor="middle" class="small">The VM project does not configure Blob Storage access.</text>
+
+  <rect x="612" y="160" width="556" height="690" rx="16" class="card"/>
+  <text x="890" y="194" text-anchor="middle" class="project-title">Blob Storage - azure_blob_storage</text>
+
+  <rect x="655" y="220" width="470" height="58" rx="10" class="node teal-node"/>
+  <text x="890" y="245" text-anchor="middle" class="node-title">Terraform configuration</text>
+  <text x="890" y="264" text-anchor="middle" class="node-detail">AzureRM provider | azurerm remote backend</text>
+
+  <path d="M890 278 L890 310" class="flow"/>
+  <path d="M1125 250 C1148 285 1148 700 1125 725" class="flow"/>
+  <rect x="655" y="310" width="470" height="52" rx="10" class="node"/>
+  <text x="890" y="342" text-anchor="middle" class="node-title">Resource group: rg-state (East Asia)</text>
+
+  <path d="M890 362 L890 395" class="static-link"/>
+  <rect x="655" y="395" width="470" height="62" rx="10" class="node teal-node"/>
+  <text x="890" y="421" text-anchor="middle" class="node-title">Storage account: tfstatestorage2404</text>
+  <text x="890" y="441" text-anchor="middle" class="node-detail">Standard performance | locally redundant (LRS)</text>
+
+  <path d="M890 457 L890 490" class="static-link"/>
+  <rect x="655" y="490" width="470" height="62" rx="10" class="node teal-node"/>
+  <text x="890" y="516" text-anchor="middle" class="node-title">Private container: tfstatecontainer</text>
+  <text x="890" y="536" text-anchor="middle" class="node-detail">Anonymous blob access disabled</text>
+
+  <path d="M890 552 L890 585" class="static-link"/>
+  <rect x="655" y="585" width="470" height="62" rx="10" class="node"/>
+  <text x="890" y="611" text-anchor="middle" class="node-title">Terraform state key: Aritra_Saha_data.txt</text>
+  <text x="890" y="631" text-anchor="middle" class="node-detail">Stored in the container by the azurerm backend</text>
+
+  <path d="M655 250 C635 290 635 480 655 520" class="state-flow"/>
+  <text x="646" y="415" text-anchor="middle" class="small" transform="rotate(-90 646 415)" fill="#0f766e">REMOTE STATE</text>
+
+  <rect x="655" y="725" width="470" height="58" rx="10" class="node"/>
+  <text x="890" y="750" text-anchor="middle" class="node-title">Additional resource group: rg-state1</text>
+  <text x="890" y="770" text-anchor="middle" class="node-detail">Declared separately; no other resources use it</text>
+</svg>

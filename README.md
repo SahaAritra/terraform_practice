@@ -4,40 +4,9 @@ This repository contains two independent Terraform configurations for Azure. Eac
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph VMProject["azure-vnet-vm"]
-        VMTF["Terraform configuration"]
-        VMGroup["Resource group: example-resources"]
-        VNet["Virtual network: example-network<br/>10.0.0.0/16"]
-        Subnet["Subnet: internal<br/>10.0.2.0/24"]
-        NSG["Network security group<br/>Inbound TCP/22 from any source"]
-        PublicIP["Static public IP: myapp-pip"]
-        NIC["Network interface: example-nic"]
-        VM["Ubuntu 22.04 VM: myapp-vm"]
+![Animated overall architecture for the independent VM and Blob Storage Terraform projects](./docs/overall-architecture.svg)
 
-        VMTF --> VMGroup
-        VMGroup --> VNet --> Subnet --> NIC --> VM
-        VMGroup --> NSG
-        NSG -->|"Associated with"| NIC
-        VMGroup --> PublicIP --> NIC
-        Internet(("Internet")) -. "SSH TCP/22" .-> PublicIP
-    end
-
-    subgraph BlobProject["azure_blob_storage"]
-        BlobTF["Terraform configuration"]
-        BlobGroup["Resource group: rg-state"]
-        ExtraGroup["Resource group: rg-state1"]
-        Account["Storage account: tfstatestorage2404<br/>Standard / LRS"]
-        Container["Private container: tfstatecontainer"]
-        State["Terraform state key:<br/>Aritra_Saha_data.txt"]
-
-        BlobTF --> BlobGroup
-        BlobTF --> ExtraGroup
-        BlobGroup --> Account --> Container --> State
-        BlobTF -. "azurerm remote backend" .-> Container
-    end
-```
+The projects do **not** currently connect the VM to Blob Storage. The Blob container is private (anonymous access is disabled), but the VM has no configured identity, storage permissions, or application code to read from or write to it. The animated paths show Terraform provisioning and the Blob project's remote-state flow, not VM-to-Blob data traffic. Here, "private container" means anonymous blob access is disabled; it does not mean a private network endpoint is configured.
 
 ## Project directories
 
