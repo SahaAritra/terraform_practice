@@ -12,7 +12,7 @@ The projects do **not** currently connect the VM to Blob Storage. The Blob conta
 
 ### `azure-data-source`
 
-Looks up the existing `rg-data-source` resource group and creates a Standard LRS storage account in its location. It does not create the resource group. The configured storage account name must be globally unique. See [the data source project README](./azure-data-source/README.md) for prerequisites and deployment instructions.
+Looks up the existing `rg-data-source` resource group and reads its location. It creates a Standard LRS storage account named `tfstatestorage24042000` in that location; it does not create the resource group. Storage account names must be globally unique, so choose another name in `main.tf` if this one is unavailable. See [the data source project README](./azure-data-source/README.md) for prerequisites and deployment instructions.
 
 ### `azure-vnet-vm`
 
