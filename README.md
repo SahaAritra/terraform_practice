@@ -1,6 +1,6 @@
 # Azure Terraform Practice
 
-This repository contains two independent Terraform configurations for Azure. Each directory has its own resources and Terraform state; apply and destroy them separately.
+This repository contains three independent Terraform configurations for Azure. Each directory has its own resources and Terraform state; apply and destroy them separately.
 
 ## Architecture
 
@@ -9,6 +9,10 @@ This repository contains two independent Terraform configurations for Azure. Eac
 The projects do **not** currently connect the VM to Blob Storage. The Blob container is private (anonymous access is disabled), but the VM has no configured identity, storage permissions, or application code to read from or write to it. The animated paths show Terraform provisioning and the Blob project's remote-state flow, not VM-to-Blob data traffic. Here, "private container" means anonymous blob access is disabled; it does not mean a private network endpoint is configured.
 
 ## Project directories
+
+### `azure-data-source`
+
+Looks up the existing `rg-data-source` resource group and creates a Standard LRS storage account in its location. It does not create the resource group. The configured storage account name must be globally unique. See [the data source project README](./azure-data-source/README.md) for prerequisites and deployment instructions.
 
 ### `azure-vnet-vm`
 
@@ -55,6 +59,8 @@ terraform apply
 ```
 
 For Blob Storage, run the same Terraform workflow from `.\azure_blob_storage` after ensuring its remote backend already exists. Review each plan before applying.
+
+For the data source and storage account, run the same workflow from `.\azure-data-source`. The `rg-data-source` resource group must already exist in the selected subscription.
 
 Destroying resources is also a per-project operation. Review `terraform plan -destroy` before running `terraform destroy`; destroying the storage backend can make its state unavailable.
 
