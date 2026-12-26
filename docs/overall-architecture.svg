@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title description">
   <title id="title">Overall Azure Terraform project architecture</title>
-  <desc id="description">Two independent Terraform projects. One deploys an Azure Linux VM with virtual networking. The other creates Azure Blob Storage and uses it for remote Terraform state. No VM-to-Blob application connection is configured. Dashed lines animate Terraform provisioning and state flows.</desc>
+  <desc id="description">Three independent Terraform projects. One deploys an Azure Linux VM with virtual networking. One creates Azure Blob Storage and uses it for remote Terraform state. The third reads an existing resource group and creates a Standard LRS storage account in its location. No VM-to-Blob application connection is configured. Dashed lines animate Terraform provisioning and state flows.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L10,5 L0,10 z" fill="#55708f"/>
@@ -35,9 +35,9 @@
     </style>
   </defs>
 
-  <rect width="1200" height="880" fill="#f1f5f9"/>
+  <rect width="1200" height="1080" fill="#f1f5f9"/>
   <text x="600" y="38" text-anchor="middle" class="title">Azure Terraform Practice - Overall Architecture</text>
-  <text x="600" y="64" text-anchor="middle" class="subtitle">Two independently deployed Terraform configurations</text>
+  <text x="600" y="64" text-anchor="middle" class="subtitle">Three independently deployed Terraform configurations</text>
 
   <rect x="40" y="82" width="1120" height="58" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
   <text x="600" y="106" text-anchor="middle" class="node-title" fill="#9a3412">No VM-to-Blob connection is configured</text>
@@ -122,4 +122,22 @@
   <rect x="655" y="725" width="470" height="58" rx="10" class="node"/>
   <text x="890" y="750" text-anchor="middle" class="node-title">Additional resource group: rg-state1</text>
   <text x="890" y="770" text-anchor="middle" class="node-detail">Declared separately; no other resources use it</text>
+
+  <rect x="32" y="870" width="1136" height="190" rx="16" class="card"/>
+  <text x="600" y="902" text-anchor="middle" class="project-title">Data source and storage account - azure-data-source</text>
+
+  <rect x="70" y="923" width="250" height="100" rx="10" class="node blue-node"/>
+  <text x="195" y="960" text-anchor="middle" class="node-title">Terraform configuration</text>
+  <text x="195" y="983" text-anchor="middle" class="node-detail">AzureRM provider | local state</text>
+
+  <path d="M320 973 L420 973" class="flow"/>
+  <rect x="420" y="923" width="350" height="100" rx="10" class="node"/>
+  <text x="595" y="958" text-anchor="middle" class="node-title">Existing resource group: rg-data-source</text>
+  <text x="595" y="982" text-anchor="middle" class="node-detail">Read by data source; location inherited</text>
+
+  <path d="M770 973 L870 973" class="static-link"/>
+  <rect x="870" y="923" width="250" height="100" rx="10" class="node blue-node"/>
+  <text x="995" y="955" text-anchor="middle" class="node-title">Storage account</text>
+  <text x="995" y="978" text-anchor="middle" class="node-detail">tfstatestorage24042000</text>
+  <text x="995" y="998" text-anchor="middle" class="node-detail">Standard LRS | inherited location</text>
 </svg>

@@ -4,9 +4,9 @@ This repository contains three independent Terraform configurations for Azure. E
 
 ## Architecture
 
-![Animated overall architecture for the independent VM and Blob Storage Terraform projects](./docs/overall-architecture.svg)
+![Animated overall architecture for the independent VM, Blob Storage, and data source Terraform projects](./docs/overall-architecture.svg)
 
-The projects do **not** currently connect the VM to Blob Storage. The Blob container is private (anonymous access is disabled), but the VM has no configured identity, storage permissions, or application code to read from or write to it. The animated paths show Terraform provisioning and the Blob project's remote-state flow, not VM-to-Blob data traffic. Here, "private container" means anonymous blob access is disabled; it does not mean a private network endpoint is configured.
+The projects do **not** currently connect the VM to Blob Storage. The Blob container is private (anonymous access is disabled), but the VM has no configured identity, storage permissions, or application code to read from or write to it. The `azure-data-source` project independently reads an existing resource group and creates a separate storage account; it does not configure a blob container or connect the account to the VM. The animated paths show Terraform provisioning and the Blob project's remote-state flow, not VM-to-Blob data traffic. Here, "private container" means anonymous blob access is disabled; it does not mean a private network endpoint is configured.
 
 ## Project directories
 
